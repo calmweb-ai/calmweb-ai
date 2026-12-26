@@ -212,7 +212,7 @@ const refreshStats = async () => {
   $("#aiCount").textContent = `${state.stats.aiCaught || 0} by AI`;
   if (state.model) {
     $("#modelLine").textContent =
-      `Trained on 9,574 examples (SMS Spam Collection + BBC News) · ${state.model.dims} SVD dimensions · ${Math.round(state.model.accuracy * 100)}% accurate on test data`;
+      `Trained on 9,574 examples (SMS Spam Collection + BBC News) · ${state.model.dims} SVD dimensions · ${Math.round(state.model.accuracy * 100)}% on spam texts and news`;
   }
   render();
 };

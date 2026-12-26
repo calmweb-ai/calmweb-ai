@@ -277,9 +277,13 @@
 
   // ---------- Overlay pop-ups and sticky bars ----------
   const POPUP_WORDS =
-    /(subscribe|newsletter|sign ?up|join (now|free|us|today)|create (a |an )?(free )?account|log ?in to (continue|read)|cookie|consent|accept all|we value your privacy|\d+\s?% off|\bsale\b|discount|coupon|special offer|limited[- ]time|free trial|download (our|the) app|get (the|our) app|open in (the )?app|(download|get|install|using|use|try) (the |our )?([\w-]+ ){0,2}app\b|ad ?block|allow notifications|turn on notifications|advertisement|sponsored|don'?t miss|before you go|\bwait\b!?|unlock|go premium|upgrade now|shop now)/i;
+    /(subscribe|newsletter|sign ?up|join (now|free|us|today)|create (a |an )?(free )?account|log ?in to (continue|read)|cookie|consent|accept all|we value your privacy|\d+\s?% off|\bsale\b|discount|coupon|special offer|limited[- ]time|free trial|download (our|the) app|get (the|our) app|open in (the )?app|(download|get|install|using|use|try) (the |our )?([\w-]+ ){0,2}app\b|ad ?block|allow notifications|turn on notifications|advertisement|sponsored|don'?t miss|before you go|\bwait\b!?|unlock|go premium|upgrade now|shop now|you'?ve won|giveaway|gift card|sweepstakes|(enter|join) (the|our|this) contest|win a (free|brand[- ]new)|save \d+\s?%|(with|use) (promo )?code [a-z]*\d+|(rate|review) us\b|spin the wheel|deals? (end|ends|tonight|today)|\$\d+(\.\d\d)? (a|per) (week|month)|free shipping)/i;
   const STRONG_AD_WORDS =
     /(\d+\s?% off|\bsale\b|coupon|special offer|ad ?block|advertisement|sponsored|allow notifications|shop now|limited[- ]time)/i;
+
+  // Clear promotions in a thin bar at the top. "Sign up" alone is left out: many real site headers have it.
+  const TOP_BAR_PROMO =
+    /(cookie|consent|newsletter|subscribe|download (our|the) app|get (the|our) app|% off|\bsale\b|ad ?block|don'?t miss|limited[- ]time|free trial|premium free|exclusive (deals?|offers?)|turn on notifications|allow notifications|enter your e-?mail|you'?ve won|giveaway|gift card|sweepstakes|(enter|join) (the|our|this) contest|win a (free|brand[- ]new)|special offer|coupon|promo code|before you go|save \d+\s?%|(with|use) (promo )?code [a-z]*\d+|(rate|review) us\b|spin the wheel|deals? (end|ends|tonight|today)|\$\d+(\.\d\d)? (a|per) (week|month)|free shipping)/i;
 
   const visibleArea = (r) => {
     const w = Math.min(r.right, innerWidth) - Math.max(r.left, 0);
@@ -377,7 +381,7 @@
       reason = "backdrop";
     } else if (r.top <= 4 && r.height < 140 && !isOpenDialog) {
       // Top bars are usually the site's header: only hide clear promos or cookie notices.
-      if (/cookie|consent|newsletter|subscribe|download (our|the) app|get (the|our) app|% off|\bsale\b|ad ?block/i.test(text)) reason = "bar";
+      if (TOP_BAR_PROMO.test(text)) reason = "bar";
     } else if (cover >= 0.015 && words) {
       reason = "popup";
     } else if (cover >= 0.35 && !isOpenDialog && (parseInt(cs.zIndex, 10) || 0) >= 10 && hasCloseButton(el)) {

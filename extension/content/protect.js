@@ -11,6 +11,15 @@
   const AD_WORDS = /(advert|sponsor|promo|\bads?\b|banner|outbrain|taboola|doubleclick|googlesyndication)/i;
   const MAIN_CONTENT = 'main, article, [role="main"], #content, #mw-content-text, .mw-parser-output, [itemprop="articleBody"]';
 
+  // Windows a student has to answer: handing in work, unsaved work, timers, sign-out and "are you sure?".
+  const TASK_WORDS =
+    /((submit|turn in|hand in|finish|start|begin|end|resume|retake|leave) (your |this |the |my )?(\w+ )?(quiz|test|exam|assignment|homework|work|answers?|attempt|assessment|essay|project|lesson)\b|unanswered|unsaved|not (been )?saved|save (your |my )?(changes|work|draft|progress)|discard (changes|draft)|are you sure|(session|time) (is|has|will|limit|left|remaining|expire)|minutes? (left|remaining)|your (teacher|instructor|grade|score|class|answer)|you scored|log(ging)? out|sign(ing)? out|incorrect password|verification code)/i;
+  const PROMO_WORDS = /(\d+\s?% off|\bsale\b|coupon|discount|special offer|limited[- ]time|shop now|newsletter|advertisement|sponsored|gift card|giveaway|go premium|free trial)/i;
+  CW.isTaskWindow = (el) => {
+    const text = (el.innerText || "").slice(0, 800);
+    return TASK_WORDS.test(text) && !PROMO_WORDS.test(text);
+  };
+
   const label = (el) => `${el.id || ""} ${el.getAttribute("class") || ""} ${el.getAttribute("aria-label") || ""}`;
 
   CW.holdsMainContent = (el) => {
@@ -50,6 +59,7 @@
     if (!(el instanceof Element)) return false;
     if (CW.holdsMainContent(el)) return true;
     if (CW.isWorkspace(el)) return true;
+    if (CW.isTaskWindow(el)) return true;
     if (!CW.settings.protectLearning) return false;
 
     const iframes = el.matches("iframe") ? [el] : Array.from(el.querySelectorAll("iframe"));

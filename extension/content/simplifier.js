@@ -184,13 +184,16 @@
   const sentenceAround = (range) => {
     const block = range.startContainer.parentElement && range.startContainer.parentElement.closest("p, li, dd, td, blockquote, div");
     if (!block) return "";
-    const all = (block.innerText || "").replace(/\s+/g, " ");
-    const picked = range.toString().trim();
-    const at = all.indexOf(picked);
-    if (at < 0) return "";
-    const start = Math.max(all.lastIndexOf(". ", at) + 2, 0);
-    let end = all.indexOf(". ", at + picked.length);
-    end = end < 0 ? all.length : end + 1;
+    const squash = (t) => t.replace(/\s+/g, " ");
+    // Count from the start of the paragraph, so a word used twice still shows the sentence that was picked.
+    const before = document.createRange();
+    before.selectNodeContents(block);
+    before.setEnd(range.startContainer, range.startOffset);
+    const at = squash(before.toString()).length;
+    const all = squash(block.textContent || "");
+    const breaks = Array.from(all.matchAll(/[.!?]["'”’)]*\s+/g), (m) => m.index + m[0].length);
+    const start = Math.max(0, ...breaks.filter((i) => i <= at));
+    const end = Math.min(all.length, ...breaks.filter((i) => i >= at + squash(range.toString()).trim().length));
     return all.slice(start, end).trim();
   };
 

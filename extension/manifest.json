@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "CalmWeb AI",
   "short_name": "CalmWeb",
-  "version": "3.4.2",
-  "description": "A calmer, more focused web for learning. An AI model blocks pop-ups, plus reading comfort tools and on-device page summaries.",
+  "version": "3.4.3",
+  "description": "Hides pop-ups and ads, makes pages easier to read, and sums up articles. For students. Everything runs on your own computer.",
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",

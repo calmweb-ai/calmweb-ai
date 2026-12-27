@@ -1,4 +1,4 @@
-# CalmWeb AI 3.4.2 (Chrome extension)
+# CalmWeb AI 3.4.3 (Chrome extension)
 
 A calmer, more focused web for learning.
 
@@ -25,6 +25,10 @@ A calmer, more focused web for learning.
 - **Alt+Shift+C** calm / un-calm this page
 - **Alt+Shift+R** read selected text aloud
 Change them at `chrome://extensions/shortcuts`.
+
+## What's new in 3.4.3
+- Fixed: Simplify could cut off the first letter of a sentence, or show the wrong sentence when a word was used twice.
+- Clearer privacy note on the welcome page.
 
 ## What's new in 3.4.2
 - Fixed: windows a student has to answer could be hidden, such as "Submit your quiz?", "Join your class" or a verification code box. These are now always kept.

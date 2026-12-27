@@ -2,6 +2,8 @@
 
 **Noise-canceling headphones for the web.** CalmWeb AI is a free Chrome extension for neurodivergent students. It removes pop-ups, ads and clutter, then gives you calm reading tools and an AI summary. Everything runs on your own computer.
 
+**Website: https://calmweb-ai.github.io**
+
 ## Download
 
 **[Download the latest version (CalmWeb_AI_v3.4.2.zip)](https://github.com/javalkarsreecharan-lgtm/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.2.zip)**
@@ -60,8 +62,8 @@ Training code, results and charts are in [`training/`](training/). The model car
 ## Project layout
 
 - `extension/` — the Chrome extension (Manifest V3)
-- `training/` — model training, evaluation and charts
-- `docs/` — model card
+- `training/` — the AI in Python: try it, train it, test it
+- `docs/` — model card and website
 
 ## Team
 

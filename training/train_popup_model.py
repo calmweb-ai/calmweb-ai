@@ -10,17 +10,21 @@ Data
 
 Model
   TF-IDF word and word-pair counts (3,000 features)
-  -> Truncated SVD (dimensionality reduction to a few dozen "topics")
+  -> Truncated SVD (dimensionality reduction to 200 "topics")
   -> logistic regression (promotional vs content)
 
+First run: python get_data.py
+
 Outputs
-  models/popup_model.json   - weights the Chrome extension runs on-device
+  models/popup_model.json   - the full model (TF-IDF, SVD and classifier weights)
+  models/extension_model.json - the same model folded small, which the extension runs
   results/popup_metrics.json - held-out test results
-  charts/*.png              - charts for the slides
+  results/parity.json       - Python's answers, used to check the JavaScript version
 """
 import json
 import random
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -32,7 +36,7 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test
 from sklearn.pipeline import make_pipeline
 
 ROOT = Path(__file__).parent
-DATA = Path("/home/claude/data")
+DATA = ROOT / "data"  # filled by get_data.py
 OUT_MODELS = ROOT / "models"
 OUT_RESULTS = ROOT / "results"
 OUT_MODELS.mkdir(exist_ok=True)
@@ -42,6 +46,9 @@ random.seed(SEED)
 np.random.seed(SEED)
 
 # ---------- 1. Load data ----------
+if not (DATA / "sms.tsv").exists() or not any((DATA / "bbc").glob("*/*.txt")):
+    sys.exit("The datasets are missing. Run this first: python get_data.py")
+
 sms_text, sms_label = [], []
 for line in (DATA / "sms.tsv").read_text(encoding="utf-8", errors="ignore").splitlines():
     if "\t" not in line:
@@ -206,8 +213,25 @@ export = {
 }
 (OUT_MODELS / "popup_model.json").write_text(json.dumps(export, separators=(",", ":")))
 
-# Parity samples so the JavaScript version can be checked against Python
-parity_text = X_test[:40] + popup_examples + content_examples
+# The extension's copy: SVD and classifier multiplied into one weight per word (same answers, much smaller file)
+word_weights = clf.coef_[0] @ svd.components_
+(OUT_MODELS / "extension_model.json").write_text(json.dumps({
+    "name": export["name"],
+    "version": export["version"],
+    "trained_on": export["trained_on"],
+    "pipeline": "TF-IDF (1-2 word terms, sublinear tf, L2) -> truncated SVD to %d dimensions -> logistic regression; "
+                "SVD and classifier are multiplied into one weight per term" % K,
+    "svd_dimensions": K,
+    "test_accuracy": metrics["accuracy"],
+    "test_f1": metrics["f1"],
+    "terms": terms,
+    "idf": [round(float(x), 4) for x in tfidf.idf_],
+    "weights": [round(float(x), 4) for x in word_weights],
+    "intercept": round(float(clf.intercept_[0]), 4),
+}, separators=(",", ":")))
+
+# Samples so the JavaScript version can be checked against Python (team-written sentences only)
+parity_text = popup_examples + content_examples
 (OUT_RESULTS / "parity.json").write_text(
     json.dumps({"text": parity_text, "proba": [round(float(p), 5) for p in model.predict_proba(parity_text)[:, 1]]})
 )

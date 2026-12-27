@@ -1,5 +1,6 @@
 """Charts for the CalmWeb AI slides (reads results/ written by the training scripts)."""
 import json
+import sys
 from pathlib import Path
 
 import matplotlib
@@ -24,6 +25,10 @@ plt.rcParams.update({
     "xtick.color": MUTED, "ytick.color": MUTED, "axes.titlecolor": INK, "figure.facecolor": SURFACE,
     "axes.facecolor": SURFACE, "axes.spines.top": False, "axes.spines.right": False,
 })
+
+needed = ["popup_metrics.json", "summary_metrics.json", "svd_2d.npy", "svd_2d_labels.npy"]
+if missing := [name for name in needed if not (ROOT / "results" / name).exists()]:
+    sys.exit(f"Missing results: {', '.join(missing)}\nRun train_popup_model.py and evaluate_summarizer.py first.")
 
 pop = json.loads((ROOT / "results/popup_metrics.json").read_text())
 summ = json.loads((ROOT / "results/summary_metrics.json").read_text())

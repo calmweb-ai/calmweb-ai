@@ -32,7 +32,7 @@
         await face.load();
         document.fonts.add(face);
         return;
-      } catch (_) {
+      } catch {
         /* file not added - fall back to Comic Sans / Verdana */
       }
     }

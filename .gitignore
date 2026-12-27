@@ -2,3 +2,6 @@
 _metadata/
 node_modules/
 __pycache__/
+training/data/
+training/results/*.npy
+.venv/

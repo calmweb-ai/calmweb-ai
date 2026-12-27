@@ -23,7 +23,7 @@
     let kind = "popup";
     try {
       kind = JSON.parse(e.detail).kind || "popup";
-    } catch (_) {
+    } catch {
       /* ignore */
     }
     CW.report(kind);
@@ -61,7 +61,7 @@
       case "calmweb:summarize":
         try {
           reply(CW.summarize(msg.detail));
-        } catch (err) {
+        } catch {
           reply({ ok: false, error: "Something went wrong while reading this page." });
         }
         break;

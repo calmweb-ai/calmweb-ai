@@ -29,7 +29,7 @@ CW.loadSettings = () =>
         CW.settings = { ...CW.DEFAULTS, ...(stored || {}) };
         resolve(CW.settings);
       });
-    } catch (_) {
+    } catch {
       resolve(CW.settings);
     }
   });
@@ -47,7 +47,7 @@ CW.sendCount = () => {
   badgeTimer = setTimeout(() => {
     try {
       chrome.runtime.sendMessage({ type: "calmweb:count", total: CW.totalBlocked() });
-    } catch (_) {
+    } catch {
       /* extension reloaded */
     }
   }, 300);

@@ -285,7 +285,7 @@ $("#copyBtn").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(text);
     $("#copyBtn").textContent = "Copied ✓";
-  } catch (_) {
+  } catch {
     $("#copyBtn").textContent = "Couldn't copy";
   }
   setTimeout(() => ($("#copyBtn").textContent = "Copy"), 1600);

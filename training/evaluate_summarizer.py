@@ -21,13 +21,14 @@ import json
 import math
 import random
 import re
+import sys
 from collections import Counter
 from pathlib import Path
 
 import numpy as np
 
 ROOT = Path(__file__).parent
-DATA = Path("/home/claude/data/bbc")
+DATA = ROOT / "data" / "bbc"  # filled by get_data.py
 SEED = 7
 random.seed(SEED)
 
@@ -144,6 +145,9 @@ def run(method, title, sents, idf=None, w_lsa=0.0, k=3):
 
 
 # ---------- data ----------
+if not any(DATA.glob("*/*.txt")):
+    sys.exit("The BBC articles are missing. Run this first: python get_data.py")
+
 articles = []
 for path in sorted(DATA.glob("*/*.txt")):
     title, sents = load(path)
@@ -206,11 +210,12 @@ out = {
     "chosen": {"lsa_weight": W, "svd_topics": K},
     "results": results,
 }
-Path(ROOT / "results").mkdir(exist_ok=True)
+(ROOT / "results").mkdir(exist_ok=True)
+(ROOT / "models").mkdir(exist_ok=True)
 (ROOT / "results" / "summary_metrics.json").write_text(json.dumps(out, indent=1))
 
 # Export news word weights for the extension (most informative-to-common range, capped size)
-common = sorted(((w, v) for w, v in idf.items() if w != "__max__"), key=lambda x: x[1])[:9000]
+common = sorted(((w, v) for w, v in idf.items() if w != "__max__"), key=lambda x: (x[1], x[0]))[:9000]
 (ROOT / "models" / "news_idf.json").write_text(
     json.dumps({"max": idf["__max__"], "lsa_weight": W, "svd_topics": K, "idf": {w: v for w, v in common}}, separators=(",", ":"))
 )

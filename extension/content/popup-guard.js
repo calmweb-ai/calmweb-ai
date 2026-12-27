@@ -21,7 +21,7 @@
       window.dispatchEvent(
         new CustomEvent("calmweb:blocked", { detail: JSON.stringify({ kind, url: String(url || "") }) })
       );
-    } catch (_) {
+    } catch {
       /* ignore */
     }
   };
@@ -68,7 +68,7 @@
   }
   try {
     Object.defineProperty(window, "open", { value: guardedOpen, writable: true, configurable: true });
-  } catch (_) {
+  } catch {
     window.open = guardedOpen;
   }
 

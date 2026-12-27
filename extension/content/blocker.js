@@ -118,7 +118,7 @@
         m.pause();
         if (!m.muted) m.setAttribute("data-calmweb-was-unmuted", "");
         m.muted = true;
-      } catch (_) { /* ignore */ }
+      } catch { /* ignore */ }
     }
     const frames = el.matches("iframe") ? [el] : Array.from(el.querySelectorAll("iframe"));
     for (const f of frames) {
@@ -137,7 +137,7 @@
       f.removeAttribute("data-calmweb-src");
     });
     el.querySelectorAll("[data-calmweb-was-unmuted]").forEach((m) => { m.muted = false; m.removeAttribute("data-calmweb-was-unmuted"); });
-    el.querySelectorAll("[data-calmweb-was-playing]").forEach((m) => { m.removeAttribute("data-calmweb-was-playing"); try { m.play().catch(() => {}); } catch (_) { /* ignore */ } });
+    el.querySelectorAll("[data-calmweb-was-playing]").forEach((m) => { m.removeAttribute("data-calmweb-was-playing"); try { m.play().catch(() => {}); } catch { /* ignore */ } });
   };
 
   const hide = (el, kind, quiet) => {
@@ -394,7 +394,7 @@
     if (!reason) return;
 
     if (isOpenDialog) {
-      try { el.close(); } catch (_) { /* ignore */ }
+      try { el.close(); } catch { /* ignore */ }
     }
     const fresh = !counted.has(el);
     if (hide(el, "overlay") && fresh && !ruleWords && ai >= 0.5) CW.stats.aiCaught += 1;

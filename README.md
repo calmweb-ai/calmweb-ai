@@ -6,7 +6,7 @@
 
 ## Download
 
-**[Download the latest version (CalmWeb_AI_v3.4.2.zip)](https://github.com/javalkarsreecharan-lgtm/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.2.zip)**
+**[Download the latest version (CalmWeb_AI_v3.4.2.zip)](https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.2.zip)**
 
 ### Install (about a minute)
 

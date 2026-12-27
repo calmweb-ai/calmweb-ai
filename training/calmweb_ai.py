@@ -4,9 +4,9 @@ CalmWeb AI in Python: the pop-up detector and the summarizer.
 It uses the same trained model as the Chrome extension and needs nothing installed
 except Python 3.9 or newer.
 
-    python calmweb.py score "Win a free gift card! Click here."
-    python calmweb.py summarize article.txt
-    python calmweb.py demo
+    python calmweb_ai.py score "Win a free gift card! Click here."
+    python calmweb_ai.py summarize article.txt
+    python calmweb_ai.py demo
 """
 import argparse
 import json

@@ -1,9 +1,9 @@
-"""Checks for the Python version of CalmWeb AI. Run: python test_calmweb.py"""
+"""Checks for the Python version of CalmWeb AI. Run: python test_calmweb_ai.py"""
 import json
 import unittest
 from pathlib import Path
 
-from calmweb import PopupDetector, summarize
+from calmweb_ai import PopupDetector, summarize
 
 ROOT = Path(__file__).resolve().parent
 

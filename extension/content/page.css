@@ -49,8 +49,8 @@ html.cw-pal body *:not(img):not(video):not(canvas):not(svg):not(svg *):not(ifram
   color: var(--cw-fg) !important;
   border-color: var(--cw-border) !important;
 }
-html.cw-pal body a,
-html.cw-pal body a * {
+html.cw-pal.cw-pal body a:not([data-calmweb-ui]),
+html.cw-pal.cw-pal body a:not([data-calmweb-ui]) * {
   color: var(--cw-link) !important;
 }
 

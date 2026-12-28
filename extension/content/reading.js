@@ -13,9 +13,16 @@
   const PALETTES = {
     none: null,
     cream: { bg: "#fbf6ea", fg: "#2b2a26", link: "#2e6b4f", border: "#e6dcc4" },
-    mint: { bg: "#eaf5ee", fg: "#1f2d26", link: "#23704a", border: "#cfe3d6" },
+    lemon: { bg: "#fdf8d8", fg: "#2b2a20", link: "#2d6540", border: "#e8dfae" },
+    peach: { bg: "#fdeee1", fg: "#30271f", link: "#8a3f12", border: "#ecd3bd" },
+    rose: { bg: "#fbebef", fg: "#32242a", link: "#8f2f55", border: "#ebcfd7" },
+    lavender: { bg: "#f1edfb", fg: "#29253a", link: "#5a3fa6", border: "#d9d0ee" },
     sky: { bg: "#eaf2fb", fg: "#1d2a3a", link: "#1f5fa8", border: "#cddcee" },
-    dusk: { bg: "#2b3442", fg: "#e8ecf1", link: "#9fd4b5", border: "#475366" }
+    mint: { bg: "#eaf5ee", fg: "#1f2d26", link: "#23704a", border: "#cfe3d6" },
+    gray: { bg: "#ededeb", fg: "#262726", link: "#1f5a7a", border: "#d2d2ce" },
+    dusk: { bg: "#2b3442", fg: "#e8ecf1", link: "#9fd4b5", border: "#475366" },
+    forest: { bg: "#18332c", fg: "#e6f0ea", link: "#9adbb8", border: "#34574d" },
+    night: { bg: "#1b1c1f", fg: "#e6e6e3", link: "#a9c8f0", border: "#3b3d42" }
   };
 
   // Use the real OpenDyslexic font if it was added to the fonts folder.

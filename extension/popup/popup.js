@@ -112,7 +112,12 @@ const render = () => {
   setFill($("#lineHeight"));
   $("#lineHeightOut").textContent = LINE_LABELS[lhIndex];
   $("#summaryDetailOut").textContent = DETAIL_LABELS[settings.summaryDetail] || "Balanced";
-  $$(".swatch").forEach((s) => s.classList.toggle("is-active", s.dataset.palette === settings.palette));
+  $$(".swatch").forEach((s) => {
+    const on = s.dataset.palette === settings.palette;
+    s.classList.toggle("is-active", on);
+    s.setAttribute("aria-pressed", String(on));
+    if (on) $("#paletteOut").textContent = s.dataset.name;
+  });
 
   if (tab) renderSite();
   const sitePaused = tab && tab.url && /^https?:/.test(tab.url) && (settings.pausedSites || []).includes(new URL(tab.url).hostname);

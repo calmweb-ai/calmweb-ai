@@ -119,21 +119,28 @@
         <input type="range" id="lineHeight" min="0" max="3" step="1" />
       </div>
 
+      <div class="field">
+        <div class="field-top"><label>Page color</label><output id="paletteOut">Website's</output></div>
+        <div class="swatches" id="swatches">
+          <button class="swatch swatch--none" data-palette="none" data-name="Website's" title="Website's colors" aria-label="Website's colors"><span>Off</span></button>
+          <button class="swatch" data-palette="cream" data-name="Cream" title="Cream" aria-label="Cream" style="--sw:#fbf6ea"></button>
+          <button class="swatch" data-palette="lemon" data-name="Lemon" title="Lemon" aria-label="Lemon" style="--sw:#fdf8d8"></button>
+          <button class="swatch" data-palette="peach" data-name="Peach" title="Peach" aria-label="Peach" style="--sw:#fdeee1"></button>
+          <button class="swatch" data-palette="rose" data-name="Rose" title="Rose" aria-label="Rose" style="--sw:#fbebef"></button>
+          <button class="swatch" data-palette="lavender" data-name="Lavender" title="Lavender" aria-label="Lavender" style="--sw:#f1edfb"></button>
+          <button class="swatch" data-palette="sky" data-name="Sky" title="Sky" aria-label="Sky" style="--sw:#eaf2fb"></button>
+          <button class="swatch" data-palette="mint" data-name="Mint" title="Mint" aria-label="Mint" style="--sw:#eaf5ee"></button>
+          <button class="swatch" data-palette="gray" data-name="Gray" title="Gray" aria-label="Gray" style="--sw:#ededeb"></button>
+          <button class="swatch" data-palette="dusk" data-name="Dusk" title="Dusk (dark blue)" aria-label="Dusk (dark blue)" style="--sw:#2b3442"></button>
+          <button class="swatch" data-palette="forest" data-name="Forest" title="Forest (dark green)" aria-label="Forest (dark green)" style="--sw:#18332c"></button>
+          <button class="swatch" data-palette="night" data-name="Night" title="Night (dark gray)" aria-label="Night (dark gray)" style="--sw:#1b1c1f"></button>
+        </div>
+      </div>
+
       <label class="row row--plain">
         <span class="row-text"><strong>Reading mask</strong><small>Highlights the lines near your cursor and dims the rest</small></span>
         <span class="switch"><input type="checkbox" data-setting="readingMask" /><span class="track"><span class="thumb"></span></span></span>
       </label>
-
-      <div class="field">
-        <label>Calm palette</label>
-        <div class="swatches" id="swatches">
-          <button class="swatch swatch--none" data-palette="none" title="Website's colors"><span>Off</span></button>
-          <button class="swatch" data-palette="cream" title="Cream" style="--sw:#fbf6ea"></button>
-          <button class="swatch" data-palette="mint" title="Mint" style="--sw:#e3f2e8"></button>
-          <button class="swatch" data-palette="sky" title="Sky" style="--sw:#e1ecfa"></button>
-          <button class="swatch" data-palette="dusk" title="Dusk (dark)" style="--sw:#2b3442"></button>
-        </div>
-      </div>
 
       <label class="row row--plain">
         <span class="row-text"><strong>Select to simplify</strong><small>Select any word or sentence to see it in plain language</small></span>
@@ -185,7 +192,7 @@
 
     <footer class="foot">
       <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> calm any page</span>
-      <span>v3.4.3 · on-device</span>
+      <span>v3.5.0 · on-device</span>
     </footer>
   </main>
   <script src="popup.js"></script>

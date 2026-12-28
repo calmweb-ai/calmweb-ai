@@ -1,18 +1,18 @@
 # CalmWeb AI
 
-**Noise-canceling headphones for the web.** CalmWeb AI is a free Chrome extension for neurodivergent students. It removes pop-ups, ads and clutter, then gives you calm reading tools and an AI summary. Everything runs on your own computer.
+**Noise-canceling headphones for the web.** CalmWeb AI is a free Chrome extension made for neurodivergent people, such as students with ADHD, autism or dyslexia. It removes pop-ups, ads and clutter, then gives you calm reading tools and an AI summary. Everything runs on your own computer.
 
 **Website: https://calmweb-ai.github.io**
 
 ## Download
 
-**[Download the latest version (CalmWeb_AI_v3.4.3.zip)](https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.4.3.zip)**
+**[Download the latest version (CalmWeb_AI_v3.5.0.zip)](https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.5.0.zip)**
 
 ### Install (about a minute)
 
 1. **Unzip it.** On a Mac, double-click the ZIP. On Windows, right-click it and choose **Extract All**.
 2. In Chrome, go to `chrome://extensions` and turn on **Developer mode** (top right). Remove any older CalmWeb first.
-3. Click **Load unpacked** and pick the **CalmWeb_AI_v3.4.3** folder (the one with `manifest.json` inside).
+3. Click **Load unpacked** and pick the **CalmWeb_AI_v3.5.0** folder (the one with `manifest.json` inside).
 4. Pin CalmWeb from the puzzle-piece menu. A welcome page shows the basics.
 
 Keep the folder where it is: if you move or delete it, Chrome turns CalmWeb off.
@@ -23,7 +23,7 @@ Keep the folder where it is: if you move or delete it, Chrome turns CalmWeb off.
 - **Ads and video ads, gone:** hides ads, video ads that play by themselves, sponsored boxes and "you might also like" link farms, plus the empty "Advertisement" gaps they leave. Blocks 80+ ad and video-ad networks.
 - **YouTube:** ads around the video are hidden; ads inside the video are muted and skipped as soon as Skip appears. The lesson video always stays.
 - **Safe where you work:** in Gmail, Google Docs, Classroom and other web apps, only clearly marked ads (like a sponsored email) are removed.
-- **Reading comfort:** easier-to-read font (add OpenDyslexic if you like it), bigger text, more line spacing, a reading mask and calm color palettes.
+- **Reading comfort:** easier-to-read font (add OpenDyslexic if you like it), bigger text, more line spacing, a reading mask and 11 page colors, light and dark.
 - **AI summary:** an overview and key points from the article only, with "Show in page" to jump to each point.
 - **Simplify and read aloud:** select hard text to see it in plain words with a school glossary, or hear it read out loud.
 - **You stay in control:** pause CalmWeb on any site, or view the original page in one click.
@@ -37,6 +37,10 @@ Keep the folder where it is: if you move or delete it, Chrome turns CalmWeb off.
 | Alt+Shift+W | Open CalmWeb |
 
 On a Mac, Alt is the Option (⌥) key. Change them at `chrome://extensions/shortcuts`.
+
+## Where it does not work
+
+**It does not work in LockDown Browser.** LockDown Browser blocks extra tools during a test. If you need reading help on a test, ask your teacher about accommodations.
 
 ## Privacy
 

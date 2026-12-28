@@ -1,6 +1,8 @@
-# CalmWeb AI 3.4.3 (Chrome extension)
+# CalmWeb AI 3.5.0 (Chrome extension)
 
-A calmer, more focused web for learning.
+A calmer, more focused web for learning. Made for neurodivergent people.
+
+**It does not work in LockDown Browser.** LockDown Browser blocks extra tools during a test. If you need reading help on a test, ask your teacher about accommodations.
 
 ## Install (no Python needed)
 1. Extract the ZIP (right-click > Extract All).
@@ -13,7 +15,7 @@ A calmer, more focused web for learning.
 - **Block pop-ups:** stops pop-up/pop-under windows, sign-up, cookie and "special offer" overlays, sticky promo bars and "allow notifications" prompts. Gives scrolling back to the page.
 - **Remove distractions:** hides ads and video ads (and blocks about 80 ad networks), sponsored boxes and "you might also like" link farms.
 - **Never hide learning tools:** quizzes, lesson videos, labs, diagrams and the main article are always kept.
-- **Reading comfort:** dyslexia-friendly font, text size, line spacing, reading mask, calm color palettes.
+- **Reading comfort:** dyslexia-friendly font, text size, line spacing, reading mask, 11 page colors, light and dark.
 - **AI summary:** an overview and key points from the article text only (menus, sidebars, info boxes and references are skipped). Brief, Balanced or Detailed. "Show in page" jumps to where each point came from.
 - **Select to simplify:** select text and a small "Simplify / Read" button appears. Simplify shows it in plain language with a built-in school glossary. Also in the right-click menu.
 - **Read aloud:** hear the summary, the plain-language card, or any selected text (uses Chrome's built-in voice, works offline).
@@ -25,6 +27,11 @@ A calmer, more focused web for learning.
 - **Alt+Shift+C** calm / un-calm this page
 - **Alt+Shift+R** read selected text aloud
 Change them at `chrome://extensions/shortcuts`.
+
+## What's new in 3.5
+- 7 more page colors: lemon, peach, rose, lavender, gray, forest and night. That makes 11. The name of the color you picked is now shown.
+- Page color moved up, so you can see every color without scrolling.
+- Fixed: links lost their color when a page color was on. Now they stand out again.
 
 ## What's new in 3.4.3
 - Fixed: Simplify could cut off the first letter of a sentence, or show the wrong sentence when a word was used twice.

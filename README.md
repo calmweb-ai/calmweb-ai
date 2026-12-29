@@ -6,14 +6,14 @@
 
 ## Download
 
-**[Download the latest version (CalmWeb_AI_v3.5.0.zip)](https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.5.0.zip)**
+**[Download the latest version (CalmWeb_AI_v3.5.1.zip)](https://github.com/calmweb-ai/calmweb-ai/raw/main/download/CalmWeb_AI_v3.5.1.zip)**
 
 ### Install (about a minute)
 
 1. **Unzip it.** On a Mac, double-click the ZIP. On Windows, right-click it and choose **Extract All**.
 2. In Chrome, go to `chrome://extensions` and turn on **Developer mode** (top right). Remove any older CalmWeb first.
-3. Click **Load unpacked** and pick the **CalmWeb_AI_v3.5.0** folder (the one with `manifest.json` inside).
-4. Pin CalmWeb from the puzzle-piece menu. A welcome page shows the basics.
+3. Click **Load unpacked** and pick the **CalmWeb_AI_v3.5.1** folder (the one with `manifest.json` inside).
+4. Pin CalmWeb from the puzzle-piece menu. No pin there? Click the three dots next to CalmWeb, then **Pin to toolbar**. A welcome page shows the basics.
 
 Keep the folder where it is: if you move or delete it, Chrome turns CalmWeb off.
 

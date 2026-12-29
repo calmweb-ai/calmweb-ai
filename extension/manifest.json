@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "CalmWeb AI",
   "short_name": "CalmWeb",
-  "version": "3.5.0",
+  "version": "3.5.1",
   "description": "Hides pop-ups and ads, makes pages easier to read, and sums up articles. Made for neurodivergent people. Runs on your computer.",
   "icons": {
     "16": "icons/icon16.png",

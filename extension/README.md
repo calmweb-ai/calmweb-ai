@@ -1,4 +1,4 @@
-# CalmWeb AI 3.5.0 (Chrome extension)
+# CalmWeb AI 3.5.1 (Chrome extension)
 
 A calmer, more focused web for learning. Made for neurodivergent people.
 
@@ -9,7 +9,7 @@ A calmer, more focused web for learning. Made for neurodivergent people.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
 3. If an older CalmWeb AI is listed, click **Remove** on it first.
 4. Click **Load unpacked** and pick the extracted folder (the one with `manifest.json` directly inside).
-5. Pin CalmWeb AI from the puzzle-piece menu. Refresh any tabs that were already open.
+5. Pin CalmWeb AI from the puzzle-piece menu. No pin there? Click the three dots next to it, then **Pin to toolbar**. Refresh any tabs that were already open.
 
 ## What it does
 - **Block pop-ups:** stops pop-up/pop-under windows, sign-up, cookie and "special offer" overlays, sticky promo bars and "allow notifications" prompts. Gives scrolling back to the page.

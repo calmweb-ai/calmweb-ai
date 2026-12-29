@@ -65,6 +65,15 @@
           reply({ ok: false, error: "Something went wrong while reading this page." });
         }
         break;
+      case "calmweb:preview":
+        // A slider is moving in the popup: show it now, the saved value follows.
+        for (const key of ["textScale", "lineHeight"]) {
+          const value = msg.settings && msg.settings[key];
+          if (Number.isFinite(value)) CW.settings[key] = value;
+        }
+        CW.applyReading();
+        reply({ ok: true });
+        break;
       case "calmweb:jump":
         reply({ ok: CW.jumpToParagraph(msg.paragraph) });
         break;

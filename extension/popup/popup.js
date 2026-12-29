@@ -42,6 +42,7 @@ const save = (patch, { soon = false } = {}) => {
   pending = { ...pending, ...patch };
   clearTimeout(saveTimer);
   if (soon) {
+    preview(patch);
     saveTimer = setTimeout(flush, 250);
     return Promise.resolve();
   }
@@ -57,6 +58,20 @@ const sendToPage = (message) =>
       resolve(response);
     });
   });
+
+// While a slider moves, show the change on the page right away. The real save comes when it settles.
+let previewPatch = null;
+const preview = (patch) => {
+  if (previewPatch) {
+    Object.assign(previewPatch, patch);
+    return;
+  }
+  previewPatch = { ...patch };
+  requestAnimationFrame(() => {
+    sendToPage({ type: "calmweb:preview", settings: previewPatch });
+    previewPatch = null;
+  });
+};
 
 const setFill = (range) => {
   const min = Number(range.min);
